@@ -8,7 +8,7 @@
 <title>Hill Family 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm and quiet, a family looking at their year together.
    IDEA: the printed book lying open on a spruce-green table; every photo can be tapped.
@@ -17,6 +17,7 @@
    LAYOUT: slim bar on top, then spread after spread; a tap opens a sheet with the photo big and the comments under it. */
 :root{color-scheme:dark;--bg:#14302a;--bar:#183831;--ink:#f2eee6;--mut:#a8bcb3;--line:#2b4c43;--paper:#fbfaf7;--pink:#1d2522;--pmut:#5f6b66;--soft:#efece5;--red:#c8233a;--btn:#14302a}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mulish,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 html.lock{overflow:hidden}
@@ -43,7 +44,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-le
 .note{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#ffffff14;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .note:hover{background:#ffffff22}
 .book{position:relative;aspect-ratio:2/1;background:#fff;box-shadow:0 14px 40px #0007,0 2px 6px #0004;border-radius:2px;overflow:hidden}
-.book img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.book .base{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fold{position:absolute;top:0;bottom:0;left:47%;width:6%;pointer-events:none;background:linear-gradient(90deg,#0000,#00000014 40%,#00000026 50%,#00000014 60%,#0000)}
 .blank{position:absolute;top:0;bottom:0;width:50%;display:grid;place-items:center;color:#8f9792;font-size:clamp(12px,1.6vw,16px);pointer-events:none;background:#f3f2ee}
 .ph{position:absolute;padding:0;border:0;background:transparent;border-radius:1px;-webkit-tap-highlight-color:transparent}
@@ -131,6 +132,58 @@ textarea:focus,input:focus{outline:2px solid var(--btn);outline-offset:1px;borde
 @media (max-width:600px) and (orientation:portrait){.hint{display:block}}
 #hello{width:min(440px,100vw - 32px);max-width:440px;margin:auto;border-radius:16px}
 @media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(16px);opacity:0}}}
+/* drawn over the pages: headings, edited collages, the editor */
+.book .base{z-index:0}
+.live{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cover{position:absolute;top:0;bottom:0;width:50%}
+.cell{position:absolute;padding:0;border:0;overflow:hidden;background:#e8e5de;pointer-events:auto;-webkit-tap-highlight-color:transparent;border-radius:0}
+.cell img{position:absolute;max-width:none;display:block;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.cell .count{position:absolute;top:6px;right:6px;box-shadow:0 1px 4px #0006}
+.cell:hover,.cell:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.txt{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.txt .hit{pointer-events:none;fill:#fff;fill-opacity:0}
+.hot{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hot .ph{pointer-events:auto}
+.sel{position:absolute;z-index:4;pointer-events:none;outline:3px solid var(--red);outline-offset:-2px}
+.handle{position:absolute;right:-4px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--red);pointer-events:auto;touch-action:none;cursor:nwse-resize;padding:0;box-shadow:0 2px 6px #0006}
+.sizer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:8px;pointer-events:auto}
+.sizer button{width:44px;height:44px;border-radius:22px;border:0;background:#fffffff2;color:#1d2522;font:600 24px/1 Mulish,sans-serif;box-shadow:0 2px 10px #0006;display:grid;place-items:center}
+.sizer button:disabled{opacity:.4}
+.addh{position:absolute;z-index:4;pointer-events:auto;transform:translateY(-50%);min-height:34px;padding:0 12px;border-radius:17px;border:2px dashed var(--red);background:#fffffff2;color:var(--red);font-weight:700;font-size:13px;white-space:nowrap}
+.anim .cell,.anim .cell img{transition:left .24s ease,top .24s ease,width .24s ease,height .24s ease}
+.editing .cell{touch-action:none;cursor:grab}
+.editing .cell:hover{outline:none}
+.editing .cell.lift{opacity:.35}
+.editing .hot{display:none}
+.editing .count{display:none}
+.editing .txt .hit{pointer-events:all;cursor:pointer;stroke:var(--red);stroke-width:2px;stroke-opacity:.9;vector-effect:non-scaling-stroke;fill-opacity:.0001}
+.ghost{position:fixed;z-index:60;pointer-events:none;overflow:hidden;border-radius:3px;box-shadow:0 18px 40px #000a;opacity:.92;transform:scale(1.04)}
+.ghost img{width:100%;height:100%;object-fit:cover;display:block}
+.edit{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#ffffff14;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.edit:hover{background:#ffffff22}
+.edit svg{width:16px;height:16px}
+.edbar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px;padding:10px 10px 10px 16px;border-radius:14px;background:#f2eee6;color:#1d2522}
+.edbar .tip{flex:1 1 300px;margin:0;font-size:14px;line-height:1.4}
+.edbar .btns{display:flex;gap:8px;flex-wrap:wrap}
+.edbar .b2{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #cfc9be;background:#fff;color:#1d2522;font-weight:600;font-size:14px}
+.edbar .b2:disabled{opacity:.4}
+.edbar .b1{min-height:40px;padding:0 20px;border-radius:20px;border:0;background:#14302a;color:#fff;font-weight:700;font-size:14px}
+.edbar .b1:disabled{opacity:.6}
+.edbar .err{flex-basis:100%;margin:0}
+.editing .sp-top .note,.editing .sp-top .edit{display:none}
+.edited{margin:8px 2px 0;color:var(--mut);font-size:13px}
+.edited:empty{display:none}
+.flash{margin:8px 2px 0;color:#ffd7dd;font-size:14px}
+#txt{width:min(480px,100vw - 32px);margin:auto;border-radius:16px}
+.txtf{padding:22px 22px 18px}
+.txtf h2{margin:0 0 14px;font:500 26px/1.1 "Bodoni Moda",Didot,Georgia,serif}
+.fl{display:block;font-size:13px;font-weight:700;color:var(--pmut);margin:0 0 12px}
+.fl input,.fl textarea{display:block;width:100%;margin-top:4px;min-height:46px;border:1px solid #cfc9be;border-radius:12px;padding:10px 12px;font:16px/1.35 Mulish,sans-serif;color:var(--pink);background:#fff;font-weight:400}
+.fl textarea{min-height:70px}
+.txtf .row{gap:8px}
+.lnk{border:0;background:none;color:var(--red);text-decoration:underline;padding:8px 2px;font-size:14px}
+.ghostb{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #cfc9be;background:#fff;color:var(--pink);font-weight:600}
+@media (max-width:600px){.edbar .tip{font-size:13px}.edit{min-height:36px;padding:0 12px;font-size:13px;flex:none}.addh{min-height:26px;padding:0 8px;border-radius:13px;border-width:1.5px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -179,36 +232,625 @@ textarea:focus,input:focus{outline:2px solid var(--btn);outline-offset:1px;borde
   <div class="list" id="allList"></div>
 </div></dialog>
 
+<dialog id="txt" aria-label="Change the words"><form class="txtf" id="txtForm">
+  <h2 id="txH">Change the heading</h2>
+  <label class="fl">Small line above<input id="txK" maxlength="200" autocomplete="off"></label>
+  <label class="fl"><span id="txTL">Heading</span><textarea id="txT" rows="2" maxlength="300"></textarea></label>
+  <label class="fl" id="txSW">Line under it<input id="txS" maxlength="200" autocomplete="off"></label>
+  <div class="row"><button type="button" class="lnk" id="txDel">Remove this heading</button><span class="as"></span><button type="button" class="ghostb" id="txCancel">Cancel</button><button class="send" type="submit" id="txSave">OK</button></div>
+</form></dialog>
+
+<script src="/hill-family/layout.js"></script>
 <script>
 {
+const L = window.BookLayout;
 const KEY = location.pathname.split("/").filter(Boolean)[1] || "";
 const API = "/api/hill-family/";
+const TW = 7200, TH = 3600, TEXT_W = 3180, INK = "rgb(28,28,28)";
+const SVGNS = "http://www.w3.org/2000/svg";
+const LIVE_KINDS = ["grid", "feature"];
 const $ = (id) => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 let by = store.get("hf_by");
 if (!by) { by = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set("hf_by", by); }
 let name = store.get("hf_name") || "";
-let book = null, comments = [], target = null, order = [], pendingOpen = null;
+let book = null, comments = [], edits = {}, target = null, order = [], pendingOpen = null, pendingEdit = null, ed = null;
 
+const sum = (a) => a.reduce((s, v) => s + v, 0);
+const clone = (o) => JSON.parse(JSON.stringify(o));
 const pagesOf = (n, total) => n === 1 ? "Page 1" : n === total ? `Page ${2 * n - 2}` : `Pages ${2 * n - 2} and ${2 * n - 1}`;
 const pageOf = (n, p) => { const mid = p.x + p.w / 2, cross = p.x < 0.49 && p.x + p.w > 0.51; return cross ? `Pages ${2 * n - 2} and ${2 * n - 1}` : `Page ${mid < 0.5 ? 2 * n - 2 : 2 * n - 1}`; };
 const keyOf = (c) => c.photo ? "p:" + c.photo : c.spread ? "s:" + c.spread : "b";
 const when = (iso) => new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const svg = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); return e; };
+const pct = (v, of) => (v / of) * 100 + "%";
 
 async function api(method, body, query = "") {
   const r = await fetch(API + "?k=" + encodeURIComponent(KEY) + query, method === "GET" ? { cache: "no-store" } : { method, headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, k: KEY, by }) });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(d.error || "failed"), { status: r.status });
+  if (!r.ok) throw Object.assign(new Error(d.error || "failed"), { status: r.status, data: d });
   return d;
 }
 
-function counts() {
-  const m = new Map();
-  for (const c of comments) m.set(keyOf(c), (m.get(keyOf(c)) || 0) + 1);
-  return m;
+// ---------- type, drawn the way the book draws it (one letter at a time) ----------
+const SERIF = 'Didot, "Bodoni Moda", Georgia, serif';
+const SANS = '"Avenir Next", Mulish, "Helvetica Neue", Arial, sans-serif';
+const FONTS = {
+  didot: [SERIF, 400, "normal"], "didot-italic": [SERIF, 400, "italic"],
+  "bodoni-italic": ['"Bodoni 72", "Bodoni Moda", Georgia, serif', 400, "italic"],
+  demi: [SANS, 600, "normal"], med: [SANS, 500, "normal"], reg: [SANS, 400, "normal"],
+};
+const ctx = document.createElement("canvas").getContext("2d");
+const widths = new Map();
+function chW(f, size, ch) {
+  const k = f + "|" + size + "|" + ch;
+  let w = widths.get(k);
+  if (w === undefined) { const [fam, wt, st] = FONTS[f]; ctx.font = `${st} ${wt} ${size}px ${fam}`; w = ctx.measureText(ch).width; widths.set(k, w); }
+  return w;
+}
+const lineW = (f, size, s) => sum([...s].map((c) => chW(f, size, c)));
+
+function tracked(g, x, y, text, f, size, fill, tr = 0, anchor = "l") {
+  const cs = [...text], ws = cs.map((c) => chW(f, size, c));
+  const total = sum(ws) + tr * size * Math.max(0, cs.length - 1);
+  if (anchor === "m") x -= total / 2; else if (anchor === "r") x -= total;
+  const start = x, xs = [], chars = [];
+  cs.forEach((c, i) => { if (c.trim()) { xs.push(x.toFixed(1)); chars.push(c); } x += ws[i] + tr * size; });
+  if (chars.length) {
+    const [fam, wt, st] = FONTS[f];
+    const t = svg("text", { x: xs.join(" "), y: y.toFixed(1), "font-family": fam, "font-weight": wt, "font-style": st, "font-size": size, fill });
+    t.textContent = chars.join("");
+    g.append(t);
+  }
+  return [start, start + total];
 }
 
+function headSize(h, maxW) {
+  let ts = L.px(h.pt || L.HEAD_PT);
+  while (maxW && lineW("didot", ts, h.text) > maxW && ts > 60) ts = Math.round(ts * 0.95);
+  const ks = L.px(L.HEAD_K_PT);
+  return { ts, ks, height: ts * 0.78 + (h.kicker ? ks * 2 : 0) };
+}
+
+function drawHead(g, h, x, bottom, anchor = "l", maxW = null) {
+  const { ts, ks, height } = headSize(h, maxW);
+  const top = bottom - height;
+  let x0 = Infinity, x1 = -Infinity;
+  const span = (r) => { x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[1]); };
+  if (h.kicker) span(tracked(g, x, top + ks, h.kicker.toUpperCase(), "demi", ks, "rgb(120,120,120)", 0.28, anchor));
+  span(tracked(g, x, bottom, h.text, "didot", ts, INK, 0, anchor));
+  return [x0, top - (h.kicker ? 0 : ts * 0.1), x1, bottom + ts * 0.22];
+}
+
+function drawTitle(g, rect, t, onPhoto) {
+  const color = onPhoto ? "#fff" : INK, soft = onPhoto ? "#fff" : "rgb(110,110,110)";
+  const [x0, y0, x1, y1] = rect, pos = t.pos || "bl";
+  const ks = L.px(t.kicker_pt || 15), ss = L.px(t.sub_pt || 13);
+  const tf = FONTS[t.font] ? t.font : "didot";
+  let ts = L.px(t.pt || 78);
+  const lines = String(t.title || "").split("\n");
+  const avail = x1 - x0 - 2 * (L.SAFE + 60);
+  while (Math.max(...lines.map((ln) => lineW(tf, ts, ln))) > avail && ts > 60) ts = Math.round(ts * 0.95);
+  const lh = ts * 1.02;
+  const blockH = (t.kicker ? ks * 2.1 : 0) + lh * lines.length + (t.sub ? ss * 2.2 : 0);
+  const top = pos[0] === "b" ? y1 - L.SAFE - 40 - blockH : pos[0] === "t" ? y0 + L.SAFE + 60 : (y0 + y1) / 2 - blockH / 2;
+  const [x, anchor] = pos[1] === "l" ? [x0 + L.SAFE + 60, "l"] : pos[1] === "r" ? [x1 - L.SAFE - 60, "r"] : [(x0 + x1) / 2, "m"];
+  let y = top, bx0 = Infinity, bx1 = -Infinity;
+  const span = (r) => { bx0 = Math.min(bx0, r[0]); bx1 = Math.max(bx1, r[1]); };
+  if (t.kicker) { y += ks; span(tracked(g, x, y, t.kicker.toUpperCase(), "demi", ks, soft, 0.28, anchor)); y += ks * 1.1; }
+  for (const ln of lines) { y += ts * 0.86; span(tracked(g, x, y, ln, tf, ts, color, t.tracking || 0, anchor)); y += lh - ts * 0.86; }
+  if (t.sub) { y += ss * 1.9; span(tracked(g, x, y, t.sub, "reg", ss, soft, 0.04, anchor)); }
+  return [bx0, top, bx1, y + ts * 0.15];
+}
+
+// Small white captions in the lower corner of a photo, as the book draws them.
+const CAP = L.px(7.5), CAP_LH = Math.round(L.px(7.5) * 1.35), CAP_PAD = 51, CAP_EDGE = 126;
+function wrapCap(text, maxW) {
+  if (lineW("med", CAP, text) <= maxW) return [text];
+  const parts = text.split(" · ");
+  if (parts.length > 1 && parts.every((p) => lineW("med", CAP, p) <= maxW)) return parts;
+  const lines = []; let cur = "";
+  for (const w of text.split(/\s+/)) { const t = (cur + " " + w).trim(); if (lineW("med", CAP, t) <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawCaps(g, side, cells, filterId) {
+  const tr = L.pageRects(side).trim;
+  for (const c of cells) {
+    const text = book.photos[c.id]?.cap;
+    if (!text) continue;
+    const [x0, , x1, y1] = c.r;
+    let lo = Math.max(x0 + CAP_PAD, tr[0] + CAP_EDGE), hi = Math.min(x1 - CAP_PAD, tr[2] - CAP_EDGE);
+    if (side === "left") hi = Math.min(hi, TW / 2 - CAP_EDGE); else lo = Math.max(lo, TW / 2 + CAP_EDGE);
+    if (hi - lo < 250) continue;
+    const lines = wrapCap(text, hi - lo);
+    const tw = Math.max(...lines.map((ln) => lineW("med", CAP, ln)));
+    const base = Math.min(y1 - CAP_PAD, tr[3] - CAP_EDGE);
+    const top = base - CAP_LH * (lines.length - 1) - CAP;
+    g.append(svg("rect", { x: lo - 70, y: top - 45, width: tw + 140, height: base - top + 90, fill: "#000", opacity: 0.42, filter: `url(#${filterId})` }));
+    let y = top + CAP;
+    for (const ln of lines) { tracked(g, lo, y, ln, "med", CAP, "#fff"); y += CAP_LH; }
+  }
+}
+
+// ---------- the pages and their current layout ----------
+const phOf = (sp, id) => sp.ph.find((p) => p.id === id);
+const aspOf = (sp, id) => phOf(sp, id)?.aspect || book.photos[id].la;
+// A saved change belongs to the spread whose photos it was made on.
+const sigOf = (sp) => [...new Set(sp.ph.map((p) => p.id))].sort().join("|");
+const savedOf = (sp) => { const e = edits[sp.n]; return e && (!e.sig || e.sig === sigOf(sp)) ? e.data || null : null; };
+const editable = (sp, side) => LIVE_KINDS.includes(sp.pages?.[side]?.kind);
+function textOv(sp, slot) {
+  const src = ed?.n === sp.n ? ed.text : savedOf(sp)?.text || {};
+  return Object.prototype.hasOwnProperty.call(src, slot) ? src[slot] : undefined;
+}
+function headFor(sp, side) {
+  const orig = sp.pages?.[side]?.head || null;
+  const ov = textOv(sp, side + ":head");
+  if (ov === undefined) return orig;
+  if (ov === null || !ov.text) return null;
+  const h = { ...(orig || {}), text: ov.text };
+  if (ov.kicker) h.kicker = ov.kicker; else delete h.kicker;
+  return h;
+}
+function liveSides(sp) {
+  return ["left", "right"].filter((s) => editable(sp, s) && (ed?.n === sp.n || savedOf(sp)?.pages?.[s]));
+}
+const stateOf = (sp, side) => (ed?.n === sp.n ? ed.st[side] : savedOf(sp)?.pages?.[side]);
+
+function origState(sp, side) {
+  const pg = sp.pages[side];
+  const rects = pg.ids.map((id) => sp.ph.find((p) => p.id === id && p.side === side).r);
+  const key = pg.kind === "grid" ? L.keyOf(pg.box, pg.ids.map((id) => aspOf(sp, id)), rects, { gutter: pg.gutter, fit: pg.fit, mode: pg.mode, rows: pg.rows }) : null;
+  return { ids: [...pg.ids], w: null, key, cells: pg.ids.map((id, i) => ({ id, r: [...rects[i]] })) };
+}
+
+function boxOf(sp, side) {
+  const head = headFor(sp, side);
+  return L.gridBox(sp.pages[side], side, head ? headSize(head, TEXT_W).height : null);
+}
+function relayout(sp, side) {
+  const st = ed.st[side], pg = sp.pages[side];
+  const box = boxOf(sp, side);
+  const asp = st.ids.map((id) => aspOf(sp, id));
+  const n = st.ids.length;
+  let cells;
+  if (st.w) { const r = L.smart(box, asp, st.w, pg.gutter, pg.fit, st.key, st.base); cells = r.cells; st.key = r.key; st.base = r.base; }
+  else if (n === 1) cells = pg.fit ? L.contain([{ j: 0, r: box }], asp) : [{ j: 0, r: box }];
+  else if (pg.kind === "feature") cells = L.featureCells(box, asp, pg.hero, pg.share, pg.mode, pg.rows && sum(pg.rows) === n - 1 ? pg.rows : null);
+  else {
+    const r = L.justified(box, asp, { gutter: pg.gutter, fit: pg.fit, mode: pg.mode, rows: pg.rows && sum(pg.rows) === n ? pg.rows : null, prefer: st.key });
+    cells = r.cells; st.key = r.key;
+  }
+  st.cells = cells.map((c) => ({ id: st.ids[c.j], r: c.r }));
+}
+
+function headAt(sp, side, cells) {
+  const pg = sp.pages[side];
+  if (pg.bleed) return { x: side === "left" ? 225 : 3870, bottom: L.gridBox(pg, side, 1)[1] - 99 };
+  return { x: Math.min(...cells.map((c) => c.r[0])), bottom: Math.min(...cells.map((c) => c.r[1])) - 90 };
+}
+
+function photosNow(sp) {
+  const live = liveSides(sp);
+  const out = sp.ph.filter((p) => !live.includes(p.side));
+  for (const side of live) for (const c of stateOf(sp, side).cells) {
+    const [x0, y0, x1, y1] = c.r;
+    out.push({ id: c.id, side, x: x0 / TW, y: y0 / TH, w: (x1 - x0) / TW, h: (y1 - y0) / TH, img: book.photos[c.id].img });
+  }
+  const pageNo = (p) => (p.x + p.w / 2 < 0.5 ? 0 : 1);
+  return out.sort((a, b) => pageNo(a) - pageNo(b) || Math.round(a.y * 50) - Math.round(b.y * 50) || a.x - b.x);
+}
+function rebuildOrder() { order = book.spreads.flatMap((sp) => photosNow(sp).map((p) => ({ kind: "p", sp, p }))); }
+
+// ---------- drawing a spread ----------
+function placeCell(sp, b, c) {
+  const [x0, y0, x1, y1] = c.r;
+  b.style.left = pct(x0, TW); b.style.top = pct(y0, TH); b.style.width = pct(x1 - x0, TW); b.style.height = pct(y1 - y0, TH);
+  const ph = book.photos[c.id], p = phOf(sp, c.id);
+  const cw = L.cropWindow(ph.a, (x1 - x0) / (y1 - y0), ph.fb, p?.zoom || 1, p?.focus || null);
+  const im = b.firstChild;
+  im.style.width = 100 / cw.ww + "%"; im.style.height = 100 / cw.wh + "%";
+  im.style.left = (-cw.left / cw.ww) * 100 + "%"; im.style.top = (-cw.top / cw.wh) * 100 + "%";
+}
+
+function makeCell(sp, id) {
+  const b = el("button", "cell"); b.type = "button"; b.dataset.k = "p:" + id; b.dataset.id = id;
+  const im = el("img"); im.alt = ""; im.decoding = "async"; im.draggable = false; im.src = book.photos[id].img;
+  b.append(im);
+  b.setAttribute("aria-label", "Photo on spread " + sp.n);
+  b.addEventListener("click", () => { if (ed?.n === sp.n) return; const p = photosNow(sp).find((x) => x.id === id); if (p) openTarget({ kind: "p", sp, p }); });
+  b.addEventListener("pointerdown", (e) => cellDown(e, sp, id, b));
+  return b;
+}
+
+function drawTexts(sp) {
+  const s = sp.el.svg;
+  s.textContent = "";
+  const fid = "cb" + sp.n;
+  const defs = svg("defs"); const f = svg("filter", { id: fid, x: "-50%", y: "-50%", width: "200%", height: "200%" });
+  f.append(svg("feGaussianBlur", { stdDeviation: 34 })); defs.append(f); s.append(defs);
+  const live = liveSides(sp);
+  const hit = (grp, bb) => grp.prepend(svg("rect", { class: "hit", x: bb[0] - 50, y: bb[1] - 50, width: bb[2] - bb[0] + 100, height: bb[3] - bb[1] + 100, rx: 24 }));
+  for (const op of sp.texts || []) {
+    const side = op.slot.split(":")[0];
+    if (live.includes(side) && op.slot === side + ":head") continue;
+    const ov = textOv(sp, op.slot);
+    if (ov === null) continue;
+    const grp = svg("g", { class: "tx", "data-slot": op.slot });
+    let bb;
+    if (op.type === "head") {
+      const h = ov ? { ...op.h, text: ov.text, kicker: ov.kicker || undefined } : op.h;
+      bb = drawHead(grp, h, op.x, op.bottom, op.anchor, op.maxW);
+    } else {
+      let t = op.t;
+      if (ov) t = op.slot.endsWith(":head") ? { ...t, title: ov.text, kicker: ov.kicker || undefined } : { ...t, title: ov.title || t.title, kicker: ov.kicker || undefined, sub: ov.sub || undefined };
+      bb = drawTitle(grp, op.rect, t, op.onPhoto);
+    }
+    hit(grp, bb);
+    s.append(grp);
+  }
+  for (const side of live) {
+    const cells = stateOf(sp, side).cells;
+    const capG = svg("g"); drawCaps(capG, side, cells, fid); s.append(capG);
+    const h = headFor(sp, side);
+    if (!h) continue;
+    const at = headAt(sp, side, cells);
+    const grp = svg("g", { class: "tx", "data-slot": side + ":head" });
+    hit(grp, drawHead(grp, h, at.x, at.bottom, "l", TEXT_W));
+    s.append(grp);
+  }
+}
+
+function drawSpread(sp) {
+  const E = sp.el, live = liveSides(sp), editing = ed?.n === sp.n;
+  E.live.textContent = "";
+  E.cells = new Map();
+  E.sel?.remove(); E.sel = null;
+  for (const side of live) {
+    const cov = el("div", "cover"); cov.style.left = side === "left" ? "0" : "50%"; cov.style.background = sp.pages[side].bg || "#fff";
+    E.live.append(cov);
+  }
+  for (const side of live) for (const c of stateOf(sp, side).cells) {
+    const b = makeCell(sp, c.id); E.live.append(b); E.cells.set(c.id, b); placeCell(sp, b, c);
+  }
+  E.hot.textContent = "";
+  (sp.ph || []).forEach((p, i) => {
+    if (live.includes(p.side)) return;
+    const b = el("button", "ph"); b.type = "button"; b.dataset.k = "p:" + p.id;
+    b.style.cssText = `left:${p.x * 100}%;top:${p.y * 100}%;width:${p.w * 100}%;height:${p.h * 100}%`;
+    b.setAttribute("aria-label", `Photo ${i + 1} on spread ${sp.n}`);
+    b.onclick = () => openTarget({ kind: "p", sp, p });
+    E.hot.append(b);
+  });
+  drawTexts(sp);
+  drawAddHeads(sp);
+  drawSel(sp);
+  E.book.classList.toggle("anim", editing);
+  const e = edits[sp.n];
+  E.edited.textContent = savedOf(sp) && !editing ? `Changed by ${e.name} · ${when(e.at)}` : "";
+  if (!editing) { rebuildOrder(); paintCounts(); }
+}
+
+// Move the photos already on the page to where they now go, so they slide there.
+function refresh(sp) {
+  const E = sp.el, ids = Object.values(ed.st).flatMap((st) => st.ids);
+  if (ids.length !== E.cells.size || !ids.every((id) => E.cells.has(id))) { drawSpread(sp); return; }
+  for (const st of Object.values(ed.st)) for (const c of st.cells) placeCell(sp, E.cells.get(c.id), c);
+  drawTexts(sp);
+  drawAddHeads(sp);
+  drawSel(sp);
+  paintUndo();
+}
+
+function drawAddHeads(sp) {
+  sp.el.book.querySelectorAll(".addh").forEach((b) => b.remove());
+  if (ed?.n !== sp.n) return;
+  for (const side of Object.keys(ed.st)) {
+    if (headFor(sp, side)) continue;
+    const b = el("button", "addh", "+ Add a heading"); b.type = "button";
+    const pg = sp.pages[side];
+    const x = (side === "left" ? 0 : TW / 2) + (pg.bleed ? 225 : Math.round(pg.margin * 300));
+    b.style.left = pct(x, TW); b.style.top = pct(pg.bleed ? 230 : Math.max(150, Math.round(pg.margin * 300) / 2), TH);
+    b.onclick = () => openText(sp, side + ":head", true);
+    sp.el.book.append(b);
+  }
+}
+
+// The outline, the − and + buttons and the round handle on the selected photo. It is moved,
+// not rebuilt, while someone drags the handle, so the drag keeps going.
+function drawSel(sp) {
+  const old = sp.el.sel;
+  const id = ed?.n === sp.n && !ed.drag ? ed.sel : null;
+  const side = id ? sideOf(id) : null;
+  if (!side) { if (ed?.n === sp.n) ed.sel = null; old?.remove(); sp.el.sel = null; return; }
+  let box = old;
+  if (!box || box.dataset.id !== id) {
+    old?.remove();
+    box = el("div", "sel"); box.dataset.id = id;
+    const sz = el("div", "sizer");
+    const minus = el("button", null, "−"); minus.type = "button"; minus.setAttribute("aria-label", "Make this photo smaller");
+    const plus = el("button", null, "+"); plus.type = "button"; plus.setAttribute("aria-label", "Make this photo bigger");
+    minus.onclick = (e) => { e.stopPropagation(); bump(sp, id, 1 / 1.35); };
+    plus.onclick = (e) => { e.stopPropagation(); bump(sp, id, 1.35); };
+    sz.append(minus, plus);
+    const h = el("button", "handle"); h.type = "button"; h.setAttribute("aria-label", "Drag to resize");
+    h.addEventListener("pointerdown", (e) => handleDown(e, sp, id));
+    box.append(sz, h);
+    sp.el.book.append(box);
+    sp.el.sel = box;
+  }
+  const st = ed.st[side], c = st.cells.find((x) => x.id === id);
+  const [x0, y0, x1, y1] = c.r;
+  box.style.left = pct(x0, TW); box.style.top = pct(y0, TH); box.style.width = pct(x1 - x0, TW); box.style.height = pct(y1 - y0, TH);
+  const one = st.ids.length < 2;
+  box.querySelectorAll(".sizer button").forEach((b) => { b.disabled = one; });
+  box.querySelector(".handle").hidden = one;
+}
+
+// ---------- editing ----------
+const sideOf = (id) => Object.keys(ed.st).find((s) => ed.st[s].ids.includes(id));
+const snap = () => clone({ st: ed.st, text: ed.text });
+function pushUndo(s = snap()) { ed.undo.push(s); if (ed.undo.length > 60) ed.undo.shift(); paintUndo(); }
+function paintUndo() { if (ed) { ed.sp.el.bar.querySelector("[data-a=undo]").disabled = !ed.undo.length; } }
+
+// The first resize on a page gives each photo a weight from the space it has now, and finds
+// the arrangement the page is in, so the page keeps its look until someone changes it.
+function weights(sp, side) {
+  const st = ed.st[side];
+  if (!st.w) {
+    const rects = st.ids.map((id) => st.cells.find((x) => x.id === id).r);
+    const areas = rects.map((r) => (r[2] - r[0]) * (r[3] - r[1]));
+    const mean = sum(areas) / areas.length;
+    st.w = areas.map((a) => a / mean);
+    st.key = L.smartKeyOf(boxOf(sp, side), st.ids.map((id) => aspOf(sp, id)), st.w, sp.pages[side].gutter, rects, sp.pages[side].fit);
+    st.base = null;
+  }
+  return st.w;
+}
+function setWeight(st, i, v) {
+  const others = st.w.filter((_, j) => j !== i);
+  const m = others.length ? sum(others) / others.length : 1;
+  st.w[i] = Math.min(8 * m, Math.max(0.25 * m, v));
+}
+function bump(sp, id, f) {
+  const side = sideOf(id), st = ed.st[side];
+  if (st.ids.length < 2) return;
+  pushUndo();
+  const w = weights(sp, side), i = st.ids.indexOf(id);
+  setWeight(st, i, w[i] * f);
+  relayout(sp, side);
+  refresh(sp);
+}
+
+async function startEdit(sp) {
+  if (ed?.n === sp.n) return;
+  if (!name) { pendingEdit = sp; askName(); return; }
+  if (ed) await finishEdit();
+  if (ed) return;
+  const btn = sp.el.editBtn;
+  btn.disabled = true;
+  // have the photos ready so the page doesn't blink while they load
+  const ids = sp.ph.filter((p) => editable(sp, p.side)).map((p) => p.id);
+  await Promise.race([Promise.all(ids.map((id) => { const im = new Image(); im.src = book.photos[id].img; return im.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 4000))]);
+  btn.disabled = false;
+  const s = savedOf(sp);
+  ed = { n: sp.n, sp, st: {}, text: clone(s?.text || {}), base: edits[sp.n]?.v ?? null, undo: [], sel: null, drag: null };
+  for (const side of ["left", "right"]) if (editable(sp, side)) ed.st[side] = s?.pages?.[side] ? clone(s.pages[side]) : origState(sp, side);
+  ed.start = JSON.stringify(dataOf());
+  sp.el.sec.classList.add("editing");
+  sp.el.bar.hidden = false;
+  sp.el.flash.textContent = "";
+  sp.el.bar.querySelector(".err").textContent = "";
+  const tip = sp.el.bar.querySelector(".tip");
+  tip.textContent = Object.keys(ed.st).length
+    ? "Drag a photo onto another to swap them. Tap a photo to make it bigger or smaller. Tap a heading or title to change the words."
+    : "Tap a heading or title to change the words.";
+  drawSpread(sp);
+  paintUndo();
+}
+
+function dataOf() {
+  const sp = ed.sp, pages = {}, text = {};
+  for (const [side, st] of Object.entries(ed.st)) {
+    const pg = sp.pages[side];
+    const headChanged = JSON.stringify(headFor(sp, side)) !== JSON.stringify(pg.head || null);
+    if (st.w || st.ids.join("|") !== pg.ids.join("|") || headChanged) {
+      pages[side] = { ids: st.ids, w: st.w ? st.w.map((v) => Math.round(v * 1000) / 1000) : null, key: st.key || null, cells: st.cells.map((c) => ({ id: c.id, r: c.r.map((v) => Math.round(v * 10) / 10) })) };
+    }
+  }
+  for (const [slot, v] of Object.entries(ed.text)) if (v !== undefined) text[slot] = v;
+  return Object.keys(pages).length || Object.keys(text).length ? { pages, text } : null;
+}
+
+function closeEdit(sp) {
+  ed = null;
+  sp.el.sec.classList.remove("editing");
+  sp.el.bar.hidden = true;
+  drawSpread(sp);
+}
+
+async function finishEdit() {
+  const e = ed; if (!e) return;
+  const sp = e.sp, data = dataOf();
+  if (JSON.stringify(data) === e.start) { closeEdit(sp); return; }
+  const done = sp.el.bar.querySelector("[data-a=done]"), err = sp.el.bar.querySelector(".err");
+  done.disabled = true; done.textContent = "Saving…"; err.textContent = "";
+  try {
+    const d = await api("POST", { op: "edit", spread: sp.n, base: e.base, data, name });
+    edits[sp.n] = d.edit;
+    closeEdit(sp);
+  } catch (x) {
+    if (x.status === 409) {
+      if (x.data?.edit) edits[sp.n] = x.data.edit; else delete edits[sp.n];
+      closeEdit(sp);
+      sp.el.flash.textContent = "Someone else changed this spread while you were working on it, so your changes weren’t saved. This is their version. Tap Edit to make your changes again.";
+    } else {
+      err.textContent = "Couldn’t save. Check your connection and tap Done again.";
+    }
+  } finally {
+    done.disabled = false; done.textContent = "Done";
+  }
+}
+
+function undo() {
+  if (!ed?.undo.length) return;
+  const s = ed.undo.pop();
+  ed.st = s.st; ed.text = s.text; ed.sel = null;
+  refresh(ed.sp);
+  paintUndo();
+}
+function startOver() {
+  const sp = ed.sp;
+  pushUndo();
+  ed.text = {}; ed.sel = null;
+  for (const side of Object.keys(ed.st)) ed.st[side] = origState(sp, side);
+  refresh(sp);
+}
+
+function toTrim(sp, x, y) { const r = sp.el.book.getBoundingClientRect(); return [((x - r.left) / r.width) * TW, ((y - r.top) / r.height) * TH]; }
+function cellAt(st, x, y) {
+  for (const [side, s] of Object.entries(st)) for (const c of s.cells) if (x >= c.r[0] && x <= c.r[2] && y >= c.r[1] && y <= c.r[3]) return { side, id: c.id };
+  return null;
+}
+
+// Dragging a photo: onto another photo swaps the two, onto the other page's white space
+// moves it there. The page shows the result while the finger is still down.
+function cellDown(e, sp, id, b) {
+  if (ed?.n !== sp.n || e.button > 0) return;
+  e.preventDefault();
+  b.setPointerCapture(e.pointerId);
+  const d = { id, sx: e.clientX, sy: e.clientY, moved: false, op: null, base: null, ghost: null };
+  const r0 = b.getBoundingClientRect(), gx = e.clientX - r0.left, gy = e.clientY - r0.top;
+  const move = (ev) => {
+    if (!d.moved) {
+      if (Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy) < 7) return;
+      d.moved = true; ed.drag = d; ed.sel = null; drawSel(sp);
+      d.base = snap();
+      const g = el("div", "ghost"); const im = el("img"); im.src = book.photos[id].img; im.alt = ""; g.append(im);
+      g.style.width = r0.width + "px"; g.style.height = r0.height + "px";
+      document.body.append(g); d.ghost = g;
+      b.classList.add("lift");
+    }
+    d.ghost.style.left = ev.clientX - gx + "px"; d.ghost.style.top = ev.clientY - gy + "px";
+    const [tx, ty] = toTrim(sp, ev.clientX, ev.clientY);
+    const from = Object.keys(d.base.st).find((s) => d.base.st[s].ids.includes(id));
+    const hit = cellAt(d.base.st, tx, ty);
+    let op = null;
+    if (hit && hit.id !== id) op = "swap:" + hit.id;
+    else if (!hit && ty >= 0 && ty <= TH) {
+      const over = tx < TW / 2 ? "left" : "right";
+      if (over !== from && d.base.st[over] && d.base.st[from].ids.length > 1 && d.base.st[over].ids.length < 14) op = "move:" + over;
+    }
+    if (op === d.op) return;
+    d.op = op;
+    ed.st = clone(d.base.st);
+    if (op) applyOp(sp, id, op);
+    refresh(sp);
+    b.classList.add("lift");
+  };
+  const up = () => {
+    b.removeEventListener("pointermove", move); b.removeEventListener("pointerup", up); b.removeEventListener("pointercancel", up);
+    if (!d.moved) { ed.sel = ed.sel === id ? null : id; drawSel(sp); return; }
+    d.ghost.remove();
+    b.classList.remove("lift");
+    ed.drag = null;
+    if (d.op) { pushUndo(d.base); } else { ed.st = d.base.st; }
+    refresh(sp);
+  };
+  b.addEventListener("pointermove", move); b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
+}
+
+function applyOp(sp, id, op) {
+  const [kind, arg] = op.split(":");
+  const sa = sideOf(id), A = ed.st[sa], ia = A.ids.indexOf(id);
+  if (kind === "swap") {
+    const sb = sideOf(arg), B = ed.st[sb], ib = B.ids.indexOf(arg);
+    A.ids[ia] = arg; B.ids[ib] = id;
+    relayout(sp, sa); if (sb !== sa) relayout(sp, sb);
+  } else {
+    const B = ed.st[arg];
+    A.ids.splice(ia, 1); if (A.w) A.w.splice(ia, 1);
+    B.ids.push(id); if (B.w) B.w.push(sum(B.w) / B.w.length);
+    relayout(sp, sa); relayout(sp, arg);
+  }
+}
+
+// Dragging the round handle: the photo grows with the distance from its middle.
+function handleDown(e, sp, id) {
+  e.preventDefault(); e.stopPropagation();
+  const h = e.currentTarget; h.setPointerCapture(e.pointerId);
+  const side = sideOf(id), st = ed.st[side];
+  const before = snap();
+  const w = weights(sp, side), i = st.ids.indexOf(id), w0 = w[i];
+  const cellEl = sp.el.cells.get(id).getBoundingClientRect();
+  const cx = cellEl.left + cellEl.width / 2, cy = cellEl.top + cellEl.height / 2;
+  const d0 = Math.max(24, Math.hypot(e.clientX - cx, e.clientY - cy));
+  let raf = 0, last = w0, changed = false;
+  const move = (ev) => {
+    const f = (Math.hypot(ev.clientX - cx, ev.clientY - cy) / d0) ** 2;
+    setWeight(st, i, w0 * f);
+    if (Math.abs(st.w[i] / last - 1) < 0.04) return;
+    last = st.w[i]; changed = true;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; relayout(sp, side); refresh(sp); });
+  };
+  const up = () => {
+    h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (changed) { relayout(sp, side); pushUndo(before); refresh(sp); }
+    else { ed.st = before.st; refresh(sp); }
+  };
+  h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+}
+
+// ---------- changing the words ----------
+let txtCtx = null;
+function origText(sp, slot) {
+  const side = slot.split(":")[0], op = (sp.texts || []).find((t) => t.slot === slot);
+  if (slot.endsWith(":head")) {
+    const h = sp.pages?.[side]?.head || (op?.type === "head" ? op.h : op ? { text: op.t.title, kicker: op.t.kicker } : null);
+    return h ? { text: h.text || "", kicker: h.kicker || "" } : null;
+  }
+  return op ? { title: op.t.title || "", kicker: op.t.kicker || "", sub: op.t.sub || "" } : null;
+}
+function openText(sp, slot, adding = false) {
+  if (ed?.n !== sp.n) return;
+  const isHead = slot.endsWith(":head"), side = slot.split(":")[0];
+  const orig = origText(sp, slot), ov = ed.text[slot];
+  const cur = ov === undefined ? orig : ov;
+  txtCtx = { sp, slot, isHead, side, orig, adding };
+  $("txH").textContent = adding ? "Add a heading" : isHead ? "Change the heading" : "Change the title";
+  $("txTL").textContent = isHead ? "Heading" : "Title";
+  $("txK").value = cur?.kicker || "";
+  $("txT").value = (isHead ? cur?.text : cur?.title) || "";
+  $("txS").value = cur?.sub || "";
+  $("txSW").hidden = isHead;
+  $("txDel").hidden = !(isHead && editable(sp, side) && headFor(sp, side));
+  $("txSave").disabled = !$("txT").value.trim();
+  $("txt").showModal(); document.documentElement.classList.add("lock");
+  setTimeout(() => $("txT").focus(), 50);
+}
+function setText(value) {
+  const { sp, slot, isHead, side, orig } = txtCtx;
+  pushUndo();
+  const same = orig && value && Object.keys(value).every((k) => (value[k] || "") === (orig[k] || ""));
+  if (same) delete ed.text[slot]; else ed.text[slot] = value;
+  if (isHead && ed.st[side]) relayout(sp, side);
+  $("txt").close();
+  refresh(sp);
+}
+$("txT").addEventListener("input", () => { $("txSave").disabled = !$("txT").value.trim(); });
+$("txtForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const t = $("txT").value.trim(), k = $("txK").value.trim(), s = $("txS").value.trim();
+  if (!t) return;
+  setText(txtCtx.isHead ? { text: t.replace(/\s*\n\s*/g, " "), kicker: k } : { title: t, kicker: k, sub: s });
+});
+$("txDel").onclick = () => setText(null);
+$("txCancel").onclick = () => $("txt").close();
+
+// ---------- the book on the page ----------
 function render() {
   const main = $("main"), total = book.spreads.length;
   main.textContent = "";
@@ -220,33 +862,48 @@ function render() {
     const sec = el("section", "sp"); sec.id = "s" + sp.n;
     const top = el("div", "sp-top");
     const t = el("div", "t"); t.append(el("h2", null, chapter || "Opening pages"), el("span", "where", `Spread ${sp.n} · ${pagesOf(sp.n, total)}`)); top.append(t);
-    const nb = el("button", "note", innerWidth < 600 ? "Comment on spread" : "Comment on this spread"); nb.type = "button"; nb.dataset.k = "s:" + sp.n;
+    const nb = el("button", "note", innerWidth < 600 ? "Comment" : "Comment on this spread"); nb.type = "button"; nb.dataset.k = "s:" + sp.n;
     nb.onclick = () => openTarget({ kind: "s", sp });
     top.append(nb);
+    const canEdit = sp.pages && (editable(sp, "left") || editable(sp, "right") || (sp.texts || []).length);
+    const eb = el("button", "edit"); eb.type = "button";
+    eb.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14.5V17h2.5L15 7.5 12.5 5 3 14.5Zm13.7-8.2a.7.7 0 0 0 0-1l-1.6-1.6a.7.7 0 0 0-1 0L13 4.8 15.4 7.3l1.3-1Z" fill="currentColor"/></svg>';
+    eb.append(innerWidth < 600 ? "Edit" : "Edit this spread");
+    eb.onclick = () => startEdit(sp);
+    if (canEdit) top.append(eb);
+    const bar = el("div", "edbar"); bar.hidden = true;
+    bar.append(el("p", "tip"));
+    const btns = el("div", "btns");
+    const mk = (label, a, cls) => { const b = el("button", cls, label); b.type = "button"; b.dataset.a = a; btns.append(b); return b; };
+    mk("Undo", "undo", "b2").onclick = undo;
+    mk("Start over", "reset", "b2").onclick = startOver;
+    mk("Done", "done", "b1").onclick = finishEdit;
+    bar.append(btns, el("p", "err"));
     const bk = el("div", "book");
-    const img = el("img"); img.loading = sp.n <= 2 ? "eager" : "lazy"; img.decoding = "async"; img.alt = `Spread ${sp.n}`;
+    const img = el("img", "base"); img.loading = sp.n <= 2 ? "eager" : "lazy"; img.decoding = "async"; img.alt = `Spread ${sp.n}`;
     img.width = 2000; img.height = 1000;
     img.srcset = `${sp.imgm} 1200w, ${sp.img} 2000w`; img.sizes = "(max-width:1272px) calc(100vw - 32px), 1240px"; img.src = sp.img;
-    bk.append(img);
-    if (sp.bl) bk.append(Object.assign(el("div", "blank", "Inside of the cover"), { style: "left:0" }));
-    if (sp.br) bk.append(Object.assign(el("div", "blank", "Inside of the cover"), { style: "right:0" }));
-    if (!sp.ph.some((p) => p.w > 0.9)) bk.append(el("div", "fold"));
-    sp.ph.forEach((p, i) => {
-      const b = el("button", "ph"); b.type = "button"; b.dataset.k = "p:" + p.id;
-      b.style.cssText = `left:${p.x * 100}%;top:${p.y * 100}%;width:${p.w * 100}%;height:${p.h * 100}%`;
-      b.setAttribute("aria-label", `Photo ${i + 1} on spread ${sp.n}`);
-      b.onclick = () => openTarget({ kind: "p", sp, p });
-      bk.append(b);
-      order.push({ kind: "p", sp, p });
-    });
-    sec.append(top, bk);
+    const live = el("div", "live");
+    const s = svg("svg", { class: "txt", viewBox: `0 0 ${TW} ${TH}`, "aria-hidden": "true" });
+    s.addEventListener("click", (e) => { const g = e.target.closest?.(".tx"); if (g && ed?.n === sp.n) openText(sp, g.dataset.slot); });
+    const hot = el("div", "hot");
+    bk.append(img, live, s, hot);
+    if (sp.bl) bk.append(Object.assign(el("div", "blank", "Inside of the cover"), { style: "left:0;z-index:3" }));
+    if (sp.br) bk.append(Object.assign(el("div", "blank", "Inside of the cover"), { style: "right:0;z-index:3" }));
+    if (!sp.ph.some((p) => p.w > 0.9)) { const f = el("div", "fold"); f.style.zIndex = 3; bk.append(f); }
+    bk.addEventListener("pointerdown", (e) => { if (ed?.n === sp.n && ed.sel && !e.target.closest(".cell,.sel")) { ed.sel = null; drawSel(sp); } });
+    const edited = el("p", "edited"), flash = el("p", "flash");
+    sec.append(top, bar, bk, edited, flash);
     main.append(sec);
+    sp.el = { sec, top, bar, book: bk, live, svg: s, hot, edited, flash, editBtn: eb, cells: new Map(), sel: null };
+    drawSpread(sp);
   }
   const end = el("section", "end");
   end.append(el("h2", null, "Anything missing?"), el("p", null, "A photo, a moment, or a name we should add. Tell Holden here."));
   const eb = el("button", "send", "Leave a note about the whole book"); eb.type = "button"; eb.dataset.k = "b";
   eb.onclick = () => openTarget({ kind: "b" });
   end.append(eb); main.append(end);
+  rebuildOrder();
   paintCounts();
   goHash();
 }
@@ -256,7 +913,8 @@ function goHash() { padTop(); const h = location.hash.replace("#", "").replace(/
 addEventListener("hashchange", () => { if (book) goHash(); });
 
 function paintCounts() {
-  const m = counts();
+  const m = new Map();
+  for (const c of comments) m.set(keyOf(c), (m.get(keyOf(c)) || 0) + 1);
   for (const b of document.querySelectorAll("[data-k]")) {
     const n = m.get(b.dataset.k) || 0;
     let badge = b.querySelector(".count");
@@ -270,7 +928,6 @@ function paintCounts() {
 }
 
 function chapterOf(n) { let c = "Opening pages"; for (const sp of book.spreads) { if (sp.n > n) break; if (sp.ch) c = sp.ch; } return c; }
-
 function targetKey(t) { return t.kind === "p" ? "p:" + t.p.id : t.kind === "s" ? "s:" + t.sp.n : "b"; }
 
 function paintList() {
@@ -294,6 +951,7 @@ function paintList() {
   }
 }
 
+const orderIndex = (t) => order.findIndex((o) => o.sp.n === t?.sp?.n && o.p.id === t?.p?.id);
 function openTarget(t) {
   if (!name) { pendingOpen = t; askName(); return; }
   target = t;
@@ -305,7 +963,7 @@ function openTarget(t) {
   if (t.kind === "p") {
     title.append(`Spread ${t.sp.n} · ${pageOf(t.sp.n, t.p)}`);
     img.src = t.p.img; img.alt = `Photo on spread ${t.sp.n}`;
-    const i = order.findIndex((o) => o.p === t.p);
+    const i = orderIndex(t);
     $("prev").disabled = i <= 0; $("next").disabled = i >= order.length - 1;
   } else if (t.kind === "s") {
     title.append(`Spread ${t.sp.n} · ${pagesOf(t.sp.n, total)}`);
@@ -324,14 +982,11 @@ function openTarget(t) {
   paintList();
   if (!$("sheet").open) { $("sheet").showModal(); document.documentElement.classList.add("lock"); }
   $("send").disabled = !$("text").value.trim();
-  api("GET", null, "&only=comments").then((d) => { comments = merge(d.comments); paintCounts(); }).catch(() => {});
+  poll();
 }
 
-function merge(fresh) { return [...fresh, ...comments.filter((c) => c.pending)]; }
-
 function step(dir) {
-  const i = order.findIndex((o) => o.p === target?.p);
-  const o = order[i + dir];
+  const o = order[orderIndex(target) + dir];
   if (o) { $("text").value = ""; openTarget(o); }
 }
 
@@ -348,6 +1003,7 @@ $("helloForm").addEventListener("submit", (e) => {
   name = v; store.set("hf_name", v);
   $("hello").close();
   if (pendingOpen) { const t = pendingOpen; pendingOpen = null; openTarget(t); }
+  if (pendingEdit) { const sp = pendingEdit; pendingEdit = null; startEdit(sp); }
 });
 
 $("text").addEventListener("input", () => { $("send").disabled = !$("text").value.trim(); });
@@ -376,13 +1032,14 @@ $("form").addEventListener("submit", async (e) => {
 });
 $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("form").requestSubmit(); });
 
-for (const id of ["sheet", "hello", "all"]) $(id).addEventListener("close", () => { if (![...document.querySelectorAll("dialog")].some((d) => d.open)) document.documentElement.classList.remove("lock"); });
+for (const id of ["sheet", "hello", "all", "txt"]) $(id).addEventListener("close", () => { if (![...document.querySelectorAll("dialog")].some((d) => d.open)) document.documentElement.classList.remove("lock"); });
 $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").close(); });
 $("all").addEventListener("click", (e) => { if (e.target === $("all")) $("all").close(); });
 $("close").onclick = () => $("sheet").close();
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 document.addEventListener("keydown", (e) => {
+  if (ed && !document.querySelector("dialog[open]") && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); return; }
   if (!$("sheet").open || target?.kind !== "p" || e.target.tagName === "TEXTAREA") return;
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
@@ -392,7 +1049,7 @@ $("jump").addEventListener("change", (e) => { const s = $("s" + e.target.value);
 function paintAll() {
   const list = $("allList"); list.textContent = "";
   for (const c of [...comments].reverse()) {
-    const sp = book.spreads[c.spread - 1], p = c.photo && sp?.ph.find((x) => x.id === c.photo);
+    const sp = book.spreads[c.spread - 1], p = c.photo && sp && (photosNow(sp).find((x) => x.id === c.photo) || sp.ph.find((x) => x.id === c.photo));
     const row = el("button", "arow"); row.type = "button";
     const im = el("img"); im.loading = "lazy"; im.alt = "";
     if (p) im.src = p.img; else if (sp) im.src = sp.imgm;
@@ -408,20 +1065,38 @@ function paintAll() {
 $("allBtn").onclick = () => { paintAll(); $("all").showModal(); document.documentElement.classList.add("lock"); };
 $("allClose").onclick = () => $("all").close();
 
+function mergeEdits(fresh) {
+  for (const [n, e] of Object.entries(fresh || {})) {
+    if (edits[n]?.v === e.v) continue;
+    edits[n] = e;
+    const sp = book.spreads[Number(n) - 1];
+    if (sp?.el && ed?.n !== sp.n) drawSpread(sp);
+  }
+}
+function poll() {
+  api("GET", null, "&only=comments").then((d) => { comments = [...d.comments, ...comments.filter((c) => c.pending)]; mergeEdits(d.edits); paintCounts(); }).catch(() => {});
+}
+
 async function start() {
   if (!KEY) { $("status").textContent = "This page needs the full review link. Ask Holden to send it again."; return; }
   const timer = setTimeout(() => { $("status").textContent = "Still opening… this can take a few seconds on a slow connection."; }, 6000);
   try {
     const d = await api("GET");
-    book = d.book; comments = d.comments; clearTimeout(timer);
+    book = d.book; comments = d.comments; edits = d.edits || {};
+    clearTimeout(timer);
+    // the headings are drawn in the book's fonts, so measure them once those are in
+    const fonts = ["400 100px Didot", '400 100px "Bodoni Moda"', '600 40px "Avenir Next"', "600 40px Mulish", "500 40px Mulish", "400 40px Mulish"];
+    await Promise.race([Promise.all(fonts.map((f) => document.fonts.load(f).catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]);
     render();
+    document.fonts.addEventListener?.("loadingdone", () => { widths.clear(); for (const sp of book.spreads) if (sp.el) drawTexts(sp); });
     if (!name) askName();
   } catch (e) {
     clearTimeout(timer);
+    console.error(e);
     $("status").textContent = e.status === 403 ? "This link isn’t working. Ask Holden to send the review link again." : "The book didn’t load. Check your connection and reload the page.";
   }
 }
-setInterval(() => { if (document.visibilityState === "visible" && book) api("GET", null, "&only=comments").then((d) => { comments = merge(d.comments); paintCounts(); }).catch(() => {}); }, 45000);
+setInterval(() => { if (document.visibilityState === "visible" && book && !ed?.drag) poll(); }, 45000);
 start();
 }
 </script>
