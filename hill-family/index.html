@@ -250,7 +250,9 @@ function render() {
   paintCounts();
   goHash();
 }
-function goHash() { const h = location.hash.replace("#", "").replace(/^s/, ""); if (h && $("s" + h)) $("s" + h).scrollIntoView(); }
+function padTop() { document.documentElement.style.scrollPaddingTop = (document.querySelector(".bar").offsetHeight + 12) + "px"; }
+addEventListener("resize", padTop);
+function goHash() { padTop(); const h = location.hash.replace("#", "").replace(/^s/, ""); if (h && $("s" + h)) $("s" + h).scrollIntoView(); }
 addEventListener("hashchange", () => { if (book) goHash(); });
 
 function paintCounts() {
