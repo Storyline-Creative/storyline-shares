@@ -31,13 +31,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill:hover{background:#ffffff12}
 select.pill{appearance:none;-webkit-appearance:none;padding-right:34px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2eee6' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);max-width:170px}
 select.pill option{color:#111}
+.count:empty{display:none}
 .count{background:var(--red);color:#fff;border-radius:11px;min-width:22px;height:22px;padding:0 7px;font-size:13px;display:inline-grid;place-items:center}
 main{max-width:1240px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 60px}
 .msg{max-width:560px;margin:14vh auto;text-align:center;color:var(--mut);font-size:17px}
 .sp{margin:0 0 44px}
 .sp-top{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:0 0 10px}
+.sp-top .t{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;flex:1 1 auto}
 .sp-top h2{margin:0;font:500 22px/1.15 "Bodoni Moda",Didot,Georgia,serif}
-.sp-top .where{color:var(--mut);font-size:14px;flex:1 1 auto}
+.sp-top .where{color:var(--mut);font-size:14px}
 .note{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#ffffff14;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .note:hover{background:#ffffff22}
 .book{position:relative;aspect-ratio:2/1;background:#fff;box-shadow:0 14px 40px #0007,0 2px 6px #0004;border-radius:2px;overflow:hidden}
@@ -112,6 +114,10 @@ textarea:focus,input:focus{outline:2px solid var(--btn);outline-offset:1px;borde
   .all{max-height:94dvh}
 }
 @media (max-width:600px){
+  .sp-top{flex-wrap:nowrap;align-items:center}
+  .sp-top .t{display:block}
+  .sp-top .where{display:block;font-size:13px}
+  .note{min-height:36px;padding:0 12px;font-size:13px;flex:none}
   .brand h1{font-size:22px}
   .brand p{display:none}
   .tools{width:100%}
@@ -121,6 +127,9 @@ textarea:focus,input:focus{outline:2px solid var(--btn);outline-offset:1px;borde
   .sp-top h2{font-size:19px}
   .ph .count{top:3px;right:3px;min-width:18px;height:18px;font-size:11px;padding:0 5px}
 }
+.hint{display:none;margin:0 0 16px;color:var(--mut);font-size:14px;text-align:center}
+@media (max-width:600px) and (orientation:portrait){.hint{display:block}}
+#hello{width:min(440px,100vw - 32px);max-width:440px;margin:auto;border-radius:16px}
 @media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(16px);opacity:0}}}
 </style>
 </head>
@@ -129,7 +138,7 @@ textarea:focus,input:focus{outline:2px solid var(--btn);outline-offset:1px;borde
   <div class="brand"><h1>Hill Family 2026</h1><p>Tap any photo to leave a comment.</p></div>
   <div class="tools">
     <select class="pill" id="jump" aria-label="Go to a chapter"><option value="">Chapters</option></select>
-    <button class="pill" id="allBtn" type="button">Comments <span class="count" id="total">0</span></button>
+    <button class="pill" id="allBtn" type="button">Comments <span class="count" id="total"></span></button>
   </div>
 </div></header>
 <main id="main"><p class="msg" id="status">Opening the book…</p></main>
@@ -203,14 +212,15 @@ function counts() {
 function render() {
   const main = $("main"), total = book.spreads.length;
   main.textContent = "";
+  main.append(el("p", "hint", "Turn your phone sideways to see the pages bigger."));
   let chapter = "";
   const jump = $("jump");
   for (const sp of book.spreads) {
     if (sp.ch) { chapter = sp.ch; const o = el("option", null, sp.ch); o.value = sp.n; jump.append(o); }
     const sec = el("section", "sp"); sec.id = "s" + sp.n;
     const top = el("div", "sp-top");
-    top.append(el("h2", null, chapter || "Hill Family 2026"), el("span", "where", `Spread ${sp.n} · ${pagesOf(sp.n, total)}`));
-    const nb = el("button", "note", "Comment on this spread"); nb.type = "button"; nb.dataset.k = "s:" + sp.n;
+    const t = el("div", "t"); t.append(el("h2", null, chapter || "Opening pages"), el("span", "where", `Spread ${sp.n} · ${pagesOf(sp.n, total)}`)); top.append(t);
+    const nb = el("button", "note", innerWidth < 600 ? "Comment on spread" : "Comment on this spread"); nb.type = "button"; nb.dataset.k = "s:" + sp.n;
     nb.onclick = () => openTarget({ kind: "s", sp });
     top.append(nb);
     const bk = el("div", "book");
@@ -238,9 +248,10 @@ function render() {
   eb.onclick = () => openTarget({ kind: "b" });
   end.append(eb); main.append(end);
   paintCounts();
-  const h = location.hash.replace("#", "");
-  if (h && $("s" + h)) $("s" + h).scrollIntoView();
+  goHash();
 }
+function goHash() { const h = location.hash.replace("#", "").replace(/^s/, ""); if (h && $("s" + h)) $("s" + h).scrollIntoView(); }
+addEventListener("hashchange", () => { if (book) goHash(); });
 
 function paintCounts() {
   const m = counts();
@@ -251,10 +262,12 @@ function paintCounts() {
     if (!badge) { badge = el("span", "count"); b.append(badge); }
     badge.textContent = n;
   }
-  $("total").textContent = comments.length;
+  $("total").textContent = comments.length || "";
   if ($("sheet").open && target) paintList();
   if ($("all").open) paintAll();
 }
+
+function chapterOf(n) { let c = "Opening pages"; for (const sp of book.spreads) { if (sp.n > n) break; if (sp.ch) c = sp.ch; } return c; }
 
 function targetKey(t) { return t.kind === "p" ? "p:" + t.p.id : t.kind === "s" ? "s:" + t.sp.n : "b"; }
 
@@ -301,7 +314,7 @@ function openTarget(t) {
     dlg.querySelector(".fig").hidden = true;
   }
   if (t.kind !== "b") dlg.querySelector(".fig").hidden = false;
-  title.append(el("small", null, t.kind === "s" ? "About the whole spread" : t.kind === "b" ? "Something missing, or a note for Holden" : "Tap a quick pick or write your own"));
+  title.append(el("small", null, t.kind === "s" ? "About the whole spread" : t.kind === "b" ? "Something missing, or a note for Holden" : chapterOf(t.sp.n)));
   $("as").textContent = ""; $("as").append(`Commenting as ${name} `);
   const ch = el("button", null, "Change"); ch.type = "button"; ch.onclick = () => { pendingOpen = target; $("sheet").close(); askName(); };
   $("as").append(ch);
