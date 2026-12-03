@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Hill Family 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and quiet, a family looking at their year together.
+   IDEA: the printed book lying open on a spruce-green table; every photo can be tapped.
+   PICTURE: the spreads themselves, full width, with a soft fold down the middle.
+   COLOUR and TYPE: deep spruce table, paper-white pages and sheets, cranberry only for comment marks; Bodoni like the book's titles, Mulish for everything you tap.
+   LAYOUT: slim bar on top, then spread after spread; a tap opens a sheet with the photo big and the comments under it. */
+:root{color-scheme:dark;--bg:#14302a;--bar:#183831;--ink:#f2eee6;--mut:#a8bcb3;--line:#2b4c43;--paper:#fbfaf7;--pink:#1d2522;--pmut:#5f6b66;--soft:#efece5;--red:#c8233a;--btn:#14302a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mulish,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html.lock{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bar) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top))}
+.bar-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{flex:1 1 220px}
+.brand h1{margin:0;font:500 26px/1.05 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.pill:hover{background:#ffffff12}
+select.pill{appearance:none;-webkit-appearance:none;padding-right:34px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2eee6' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);max-width:170px}
+select.pill option{color:#111}
+.count{background:var(--red);color:#fff;border-radius:11px;min-width:22px;height:22px;padding:0 7px;font-size:13px;display:inline-grid;place-items:center}
+main{max-width:1240px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 60px}
+.msg{max-width:560px;margin:14vh auto;text-align:center;color:var(--mut);font-size:17px}
+.sp{margin:0 0 44px}
+.sp-top{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:0 0 10px}
+.sp-top h2{margin:0;font:500 22px/1.15 "Bodoni Moda",Didot,Georgia,serif}
+.sp-top .where{color:var(--mut);font-size:14px;flex:1 1 auto}
+.note{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#ffffff14;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.note:hover{background:#ffffff22}
+.book{position:relative;aspect-ratio:2/1;background:#fff;box-shadow:0 14px 40px #0007,0 2px 6px #0004;border-radius:2px;overflow:hidden}
+.book img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fold{position:absolute;top:0;bottom:0;left:47%;width:6%;pointer-events:none;background:linear-gradient(90deg,#0000,#00000014 40%,#00000026 50%,#00000014 60%,#0000)}
+.blank{position:absolute;top:0;bottom:0;width:50%;display:grid;place-items:center;color:#8f9792;font-size:clamp(12px,1.6vw,16px);pointer-events:none;background:#f3f2ee}
+.ph{position:absolute;padding:0;border:0;background:transparent;border-radius:1px;-webkit-tap-highlight-color:transparent}
+.ph:hover,.ph:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 6px #0003}
+.ph:focus-visible{outline-color:var(--red)}
+.ph .count{position:absolute;top:6px;right:6px;box-shadow:0 1px 4px #0006}
+.end{margin:10px auto 0;max-width:620px;text-align:center;background:#ffffff0d;border-radius:14px;padding:28px 20px}
+.end h2{margin:0 0 6px;font:500 26px/1.1 "Bodoni Moda",Didot,Georgia,serif}
+.end p{margin:0 0 16px;color:var(--mut)}
+dialog{border:0;padding:0;background:var(--paper);color:var(--pink);width:min(1040px,100vw - 32px);max-height:calc(100dvh - 32px);border-radius:16px;box-shadow:0 30px 80px #000a;overflow:hidden}
+dialog::backdrop{background:#081512cc}
+.dlg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);max-height:calc(100dvh - 32px)}
+.dlg.wide{grid-template-columns:minmax(0,1fr)}
+.fig{background:#e9e6df;display:grid;place-items:center;min-height:240px;position:relative}
+.fig img{max-width:100%;max-height:calc(100dvh - 32px);display:block;object-fit:contain}
+.dlg.wide .fig img{max-height:46dvh}
+.side{display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 32px)}
+.dlg.wide .side{max-height:none}
+.hd{display:flex;align-items:center;gap:6px;padding:12px 12px 10px 18px;border-bottom:1px solid #e6e2da}
+.hd b{flex:1;font-size:15px}
+.hd small{display:block;color:var(--pmut);font-weight:400;font-size:13px}
+.ic{width:44px;height:44px;border-radius:22px;border:0;background:transparent;display:grid;place-items:center;color:var(--pink)}
+.ic:hover{background:var(--soft)}
+.ic svg{width:20px;height:20px}
+.ic:disabled{opacity:.3;cursor:default;background:transparent}
+.list{flex:1;overflow:auto;padding:6px 18px;min-height:60px}
+.list:empty::before{content:"No comments yet.";display:block;color:var(--pmut);padding:14px 0}
+.c{padding:12px 0;border-bottom:1px solid #ece9e2}
+.c:last-child{border-bottom:0}
+.c .who{font-weight:700;font-size:14px}
+.c .who span{font-weight:400;color:var(--pmut);margin-left:6px}
+.c p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.c .del{border:0;background:none;color:var(--pmut);font-size:13px;padding:6px 0;text-decoration:underline}
+.c.pending{opacity:.55}
+.form{padding:12px 18px 16px;border-top:1px solid #e6e2da;background:var(--paper)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.chip{border:1px solid #d9d4ca;background:#fff;border-radius:16px;min-height:34px;padding:0 12px;font-size:14px;color:var(--pink)}
+.chip:hover{background:var(--soft)}
+textarea{width:100%;min-height:76px;max-height:30dvh;resize:vertical;border:1px solid #cfc9be;border-radius:12px;padding:10px 12px;font:16px/1.4 Mulish,sans-serif;color:var(--pink);background:#fff}
+textarea:focus,input:focus{outline:2px solid var(--btn);outline-offset:1px;border-color:transparent}
+.row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.row .as{flex:1;color:var(--pmut);font-size:13px}
+.row .as button{border:0;background:none;color:var(--pink);text-decoration:underline;padding:4px;font-size:13px}
+.send{min-height:44px;padding:0 22px;border-radius:12px;border:0;background:var(--btn);color:#fff;font-weight:700}
+.send:disabled{opacity:.45;cursor:default}
+.err{color:var(--red);font-size:14px;margin:6px 0 0}
+.err:empty{display:none}
+.hello{padding:28px 24px 24px;max-width:440px}
+.hello h2{margin:0 0 6px;font:500 30px/1.1 "Bodoni Moda",Didot,Georgia,serif}
+.hello p{margin:0 0 16px;color:var(--pmut)}
+.hello input{width:100%;min-height:48px;border:1px solid #cfc9be;border-radius:12px;padding:0 14px;font:16px Mulish,sans-serif;margin-bottom:12px;color:var(--pink);background:#fff}
+.hello .send{width:100%}
+#all{width:min(720px,100vw - 32px)}
+.all{max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
+.arow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #ece9e2;text-align:left;border-left:0;border-right:0;border-top:0;background:none;width:100%;color:var(--pink)}
+.arow:hover{background:var(--soft)}
+.arow img{width:72px;height:72px;object-fit:cover;border-radius:6px;background:#e9e6df}
+.arow .meta{font-size:13px;color:var(--pmut)}
+.arow p{margin:2px 0 0;overflow-wrap:anywhere}
+@media (max-width:860px){
+  dialog{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:16px 16px 0 0}
+  .dlg{grid-template-columns:minmax(0,1fr);max-height:94dvh;overflow:auto}
+  .fig img{max-height:44dvh}
+  .side{max-height:none}
+  .list{overflow:visible}
+  .form{position:sticky;bottom:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  #all{width:100vw}
+  .all{max-height:94dvh}
+}
+@media (max-width:600px){
+  .brand h1{font-size:22px}
+  .brand p{display:none}
+  .tools{width:100%}
+  .tools>*{flex:1;justify-content:center}
+  select.pill{max-width:none}
+  .sp{margin-bottom:34px}
+  .sp-top h2{font-size:19px}
+  .ph .count{top:3px;right:3px;min-width:18px;height:18px;font-size:11px;padding:0 5px}
+}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(16px);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><h1>Hill Family 2026</h1><p>Tap any photo to leave a comment.</p></div>
+  <div class="tools">
+    <select class="pill" id="jump" aria-label="Go to a chapter"><option value="">Chapters</option></select>
+    <button class="pill" id="allBtn" type="button">Comments <span class="count" id="total">0</span></button>
+  </div>
+</div></header>
+<main id="main"><p class="msg" id="status">Opening the book…</p></main>
+
+<dialog id="sheet" aria-label="Comments"><div class="dlg" id="dlg">
+  <div class="fig"><img id="figImg" alt=""></div>
+  <div class="side">
+    <div class="hd">
+      <b id="hdTitle"></b>
+      <button class="ic" id="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button class="ic" id="next" type="button" aria-label="Next photo"><svg viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button class="ic" id="close" type="button" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <div class="list" id="list"></div>
+    <form class="form" id="form">
+      <div class="chips" id="chips">
+        <button class="chip" type="button">Love this</button>
+        <button class="chip" type="button">Take this out</button>
+        <button class="chip" type="button">Wrong name or date</button>
+        <button class="chip" type="button">Crop it differently</button>
+      </div>
+      <textarea id="text" placeholder="Write a comment" aria-label="Your comment" maxlength="2000"></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <div class="row"><span class="as" id="as"></span><button class="send" id="send" type="submit" disabled>Send</button></div>
+    </form>
+  </div>
+</div></dialog>
+
+<dialog id="hello" aria-label="Your name"><form class="hello" id="helloForm">
+  <h2>Hi! What’s your name?</h2>
+  <p>It shows next to your comments so everyone knows who said what.</p>
+  <input id="nameIn" autocomplete="given-name" placeholder="Your name" maxlength="60" required>
+  <button class="send" type="submit">Start</button>
+</form></dialog>
+
+<dialog id="all" aria-label="All comments"><div class="all">
+  <div class="hd"><b>All comments</b><button class="ic" id="allClose" type="button" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div class="list" id="allList"></div>
+</div></dialog>
+
+<script>
+{
+const KEY = location.pathname.split("/").filter(Boolean)[1] || "";
+const API = "/api/hill-family/";
+const $ = (id) => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+let by = store.get("hf_by");
+if (!by) { by = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set("hf_by", by); }
+let name = store.get("hf_name") || "";
+let book = null, comments = [], target = null, order = [], pendingOpen = null;
+
+const pagesOf = (n, total) => n === 1 ? "Page 1" : n === total ? `Page ${2 * n - 2}` : `Pages ${2 * n - 2} and ${2 * n - 1}`;
+const pageOf = (n, p) => { const mid = p.x + p.w / 2, cross = p.x < 0.49 && p.x + p.w > 0.51; return cross ? `Pages ${2 * n - 2} and ${2 * n - 1}` : `Page ${mid < 0.5 ? 2 * n - 2 : 2 * n - 1}`; };
+const keyOf = (c) => c.photo ? "p:" + c.photo : c.spread ? "s:" + c.spread : "b";
+const when = (iso) => new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+async function api(method, body, query = "") {
+  const r = await fetch(API + "?k=" + encodeURIComponent(KEY) + query, method === "GET" ? { cache: "no-store" } : { method, headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, k: KEY, by }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.error || "failed"), { status: r.status });
+  return d;
+}
+
+function counts() {
+  const m = new Map();
+  for (const c of comments) m.set(keyOf(c), (m.get(keyOf(c)) || 0) + 1);
+  return m;
+}
+
+function render() {
+  const main = $("main"), total = book.spreads.length;
+  main.textContent = "";
+  let chapter = "";
+  const jump = $("jump");
+  for (const sp of book.spreads) {
+    if (sp.ch) { chapter = sp.ch; const o = el("option", null, sp.ch); o.value = sp.n; jump.append(o); }
+    const sec = el("section", "sp"); sec.id = "s" + sp.n;
+    const top = el("div", "sp-top");
+    top.append(el("h2", null, chapter || "Hill Family 2026"), el("span", "where", `Spread ${sp.n} · ${pagesOf(sp.n, total)}`));
+    const nb = el("button", "note", "Comment on this spread"); nb.type = "button"; nb.dataset.k = "s:" + sp.n;
+    nb.onclick = () => openTarget({ kind: "s", sp });
+    top.append(nb);
+    const bk = el("div", "book");
+    const img = el("img"); img.loading = sp.n <= 2 ? "eager" : "lazy"; img.decoding = "async"; img.alt = `Spread ${sp.n}`;
+    img.width = 2000; img.height = 1000;
+    img.srcset = `${sp.imgm} 1200w, ${sp.img} 2000w`; img.sizes = "(max-width:1272px) calc(100vw - 32px), 1240px"; img.src = sp.img;
+    bk.append(img);
+    if (sp.bl) bk.append(Object.assign(el("div", "blank", "Inside of the cover"), { style: "left:0" }));
+    if (sp.br) bk.append(Object.assign(el("div", "blank", "Inside of the cover"), { style: "right:0" }));
+    if (!sp.ph.some((p) => p.w > 0.9)) bk.append(el("div", "fold"));
+    sp.ph.forEach((p, i) => {
+      const b = el("button", "ph"); b.type = "button"; b.dataset.k = "p:" + p.id;
+      b.style.cssText = `left:${p.x * 100}%;top:${p.y * 100}%;width:${p.w * 100}%;height:${p.h * 100}%`;
+      b.setAttribute("aria-label", `Photo ${i + 1} on spread ${sp.n}`);
+      b.onclick = () => openTarget({ kind: "p", sp, p });
+      bk.append(b);
+      order.push({ kind: "p", sp, p });
+    });
+    sec.append(top, bk);
+    main.append(sec);
+  }
+  const end = el("section", "end");
+  end.append(el("h2", null, "Anything missing?"), el("p", null, "A photo, a moment, or a name we should add. Tell Holden here."));
+  const eb = el("button", "send", "Leave a note about the whole book"); eb.type = "button"; eb.dataset.k = "b";
+  eb.onclick = () => openTarget({ kind: "b" });
+  end.append(eb); main.append(end);
+  paintCounts();
+  const h = location.hash.replace("#", "");
+  if (h && $("s" + h)) $("s" + h).scrollIntoView();
+}
+
+function paintCounts() {
+  const m = counts();
+  for (const b of document.querySelectorAll("[data-k]")) {
+    const n = m.get(b.dataset.k) || 0;
+    let badge = b.querySelector(".count");
+    if (!n) { badge?.remove(); continue; }
+    if (!badge) { badge = el("span", "count"); b.append(badge); }
+    badge.textContent = n;
+  }
+  $("total").textContent = comments.length;
+  if ($("sheet").open && target) paintList();
+  if ($("all").open) paintAll();
+}
+
+function targetKey(t) { return t.kind === "p" ? "p:" + t.p.id : t.kind === "s" ? "s:" + t.sp.n : "b"; }
+
+function paintList() {
+  const list = $("list"); list.textContent = "";
+  const k = targetKey(target);
+  for (const c of comments.filter((c) => keyOf(c) === k)) {
+    const row = el("div", "c" + (c.pending ? " pending" : ""));
+    const who = el("div", "who", c.name); who.append(el("span", null, c.pending ? "Sending…" : when(c.at)));
+    row.append(who, el("p", null, c.text));
+    if (c.by === by && !c.pending) {
+      const d = el("button", "del", "Delete"); d.type = "button";
+      d.onclick = async () => {
+        if (d.dataset.sure !== "1") { d.dataset.sure = "1"; d.textContent = "Tap again to delete"; return; }
+        d.disabled = true;
+        try { await api("POST", { op: "delete", id: c.id }); comments = comments.filter((x) => x.id !== c.id); paintCounts(); }
+        catch { d.disabled = false; d.textContent = "Couldn’t delete. Try again"; }
+      };
+      row.append(d);
+    }
+    list.append(row);
+  }
+}
+
+function openTarget(t) {
+  if (!name) { pendingOpen = t; askName(); return; }
+  target = t;
+  const total = book.spreads.length, dlg = $("dlg"), img = $("figImg");
+  dlg.classList.toggle("wide", t.kind !== "p");
+  $("chips").hidden = t.kind !== "p";
+  $("prev").hidden = $("next").hidden = t.kind !== "p";
+  const title = $("hdTitle"); title.textContent = "";
+  if (t.kind === "p") {
+    title.append(`Spread ${t.sp.n} · ${pageOf(t.sp.n, t.p)}`);
+    img.src = t.p.img; img.alt = `Photo on spread ${t.sp.n}`;
+    const i = order.findIndex((o) => o.p === t.p);
+    $("prev").disabled = i <= 0; $("next").disabled = i >= order.length - 1;
+  } else if (t.kind === "s") {
+    title.append(`Spread ${t.sp.n} · ${pagesOf(t.sp.n, total)}`);
+    img.src = t.sp.img; img.alt = `Spread ${t.sp.n}`;
+  } else {
+    title.append("The whole book");
+    img.src = book.spreads[0].img; img.alt = "";
+    dlg.querySelector(".fig").hidden = true;
+  }
+  if (t.kind !== "b") dlg.querySelector(".fig").hidden = false;
+  title.append(el("small", null, t.kind === "s" ? "About the whole spread" : t.kind === "b" ? "Something missing, or a note for Holden" : "Tap a quick pick or write your own"));
+  $("as").textContent = ""; $("as").append(`Commenting as ${name} `);
+  const ch = el("button", null, "Change"); ch.type = "button"; ch.onclick = () => { pendingOpen = target; $("sheet").close(); askName(); };
+  $("as").append(ch);
+  $("err").textContent = "";
+  paintList();
+  if (!$("sheet").open) { $("sheet").showModal(); document.documentElement.classList.add("lock"); }
+  $("send").disabled = !$("text").value.trim();
+  api("GET", null, "&only=comments").then((d) => { comments = merge(d.comments); paintCounts(); }).catch(() => {});
+}
+
+function merge(fresh) { return [...fresh, ...comments.filter((c) => c.pending)]; }
+
+function step(dir) {
+  const i = order.findIndex((o) => o.p === target?.p);
+  const o = order[i + dir];
+  if (o) { $("text").value = ""; openTarget(o); }
+}
+
+function askName() {
+  $("nameIn").value = name;
+  $("hello").showModal(); document.documentElement.classList.add("lock");
+  setTimeout(() => $("nameIn").focus(), 50);
+}
+
+$("helloForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("nameIn").value.trim();
+  if (!v) return;
+  name = v; store.set("hf_name", v);
+  $("hello").close();
+  if (pendingOpen) { const t = pendingOpen; pendingOpen = null; openTarget(t); }
+});
+
+$("text").addEventListener("input", () => { $("send").disabled = !$("text").value.trim(); });
+$("chips").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const t = $("text"); t.value = t.value.trim() ? t.value.trim() + " " + b.textContent : b.textContent;
+  $("send").disabled = false; t.focus();
+});
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("text").value.trim(); if (!text || !target) return;
+  const t = target;
+  const body = { spread: t.kind === "b" ? 0 : t.sp.n, photo: t.kind === "p" ? t.p.id : null, text, name };
+  const temp = { ...body, id: "tmp" + Date.now(), by, at: new Date().toISOString(), pending: true };
+  comments.push(temp); $("text").value = ""; $("send").disabled = true; $("err").textContent = "";
+  paintCounts();
+  try {
+    const d = await api("POST", body);
+    comments = comments.map((c) => c === temp ? d.comment : c);
+  } catch {
+    comments = comments.filter((c) => c !== temp);
+    if (target === t) { $("text").value = text; $("send").disabled = false; }
+    $("err").textContent = "Couldn’t send. Check your connection and try again.";
+  }
+  paintCounts();
+});
+$("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("form").requestSubmit(); });
+
+for (const id of ["sheet", "hello", "all"]) $(id).addEventListener("close", () => { if (![...document.querySelectorAll("dialog")].some((d) => d.open)) document.documentElement.classList.remove("lock"); });
+$("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").close(); });
+$("all").addEventListener("click", (e) => { if (e.target === $("all")) $("all").close(); });
+$("close").onclick = () => $("sheet").close();
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+document.addEventListener("keydown", (e) => {
+  if (!$("sheet").open || target?.kind !== "p" || e.target.tagName === "TEXTAREA") return;
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+$("jump").addEventListener("change", (e) => { const s = $("s" + e.target.value); if (s) s.scrollIntoView({ behavior: "smooth" }); e.target.value = ""; });
+
+function paintAll() {
+  const list = $("allList"); list.textContent = "";
+  for (const c of [...comments].reverse()) {
+    const sp = book.spreads[c.spread - 1], p = c.photo && sp?.ph.find((x) => x.id === c.photo);
+    const row = el("button", "arow"); row.type = "button";
+    const im = el("img"); im.loading = "lazy"; im.alt = "";
+    if (p) im.src = p.img; else if (sp) im.src = sp.imgm;
+    const box = el("div");
+    box.append(el("div", "meta", sp ? `Spread ${c.spread} · ${p ? pageOf(c.spread, p) : "whole spread"}` : "The whole book"));
+    const who = el("b", null, c.name + ": "); const tx = el("p"); tx.append(who, c.text);
+    box.append(tx);
+    row.append(im, box);
+    row.onclick = () => { $("all").close(); openTarget(p ? { kind: "p", sp, p } : sp ? { kind: "s", sp } : { kind: "b" }); };
+    list.append(row);
+  }
+}
+$("allBtn").onclick = () => { paintAll(); $("all").showModal(); document.documentElement.classList.add("lock"); };
+$("allClose").onclick = () => $("all").close();
+
+async function start() {
+  if (!KEY) { $("status").textContent = "This page needs the full review link. Ask Holden to send it again."; return; }
+  const timer = setTimeout(() => { $("status").textContent = "Still opening… this can take a few seconds on a slow connection."; }, 6000);
+  try {
+    const d = await api("GET");
+    book = d.book; comments = d.comments; clearTimeout(timer);
+    render();
+    if (!name) askName();
+  } catch (e) {
+    clearTimeout(timer);
+    $("status").textContent = e.status === 403 ? "This link isn’t working. Ask Holden to send the review link again." : "The book didn’t load. Check your connection and reload the page.";
+  }
+}
+setInterval(() => { if (document.visibilityState === "visible" && book) api("GET", null, "&only=comments").then((d) => { comments = merge(d.comments); paintCounts(); }).catch(() => {}); }, 45000);
+start();
+}
+</script>
+</body>
+</html>

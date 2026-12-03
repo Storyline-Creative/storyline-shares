@@ -11,5 +11,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/hill-family/:key/",
+      "destination": "/hill-family/index.html"
+    }
   ]
 }
