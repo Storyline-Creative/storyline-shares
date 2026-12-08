@@ -16,6 +16,26 @@
     {
       "source": "/hill-family/:key/",
       "destination": "/hill-family/index.html"
+    },
+    {
+      "source": "/run/2/",
+      "destination": "/run/worksheets/chapter-02.pdf"
+    },
+    {
+      "source": "/run/6/",
+      "destination": "/run/worksheets/chapter-06.pdf"
+    },
+    {
+      "source": "/run/8/",
+      "destination": "/run/worksheets/chapter-08.pdf"
+    },
+    {
+      "source": "/run/12/",
+      "destination": "/run/worksheets/chapter-12.pdf"
+    },
+    {
+      "source": "/run/17/",
+      "destination": "/run/worksheets/chapter-17.pdf"
     }
   ]
 }
