@@ -18,24 +18,39 @@
       "destination": "/hill-family/index.html"
     },
     {
-      "source": "/run/2/",
-      "destination": "/run/worksheets/chapter-02.pdf"
-    },
-    {
       "source": "/run/6/",
       "destination": "/run/worksheets/chapter-06.pdf"
     },
     {
+      "source": "/run/17/",
+      "destination": "/run/worksheets/chapter-17.pdf"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/run/2/",
+      "destination": "https://app.storybase.io/@chad-missildine-2/let-me-run-trail-markers?tool=3a2aa308-2e4a-4e31-b355-81d68fb44920",
+      "permanent": false
+    },
+    {
       "source": "/run/8/",
-      "destination": "/run/worksheets/chapter-08.pdf"
+      "destination": "https://app.storybase.io/@chad-missildine-2/let-me-run-trail-markers?tool=6e220547-f362-434b-8c39-27c3fce6e755",
+      "permanent": false
     },
     {
       "source": "/run/12/",
-      "destination": "/run/worksheets/chapter-12.pdf"
+      "destination": "https://app.storybase.io/@chad-missildine-2/let-me-run-trail-markers?tool=93e969e4-3ecb-4cee-8734-7018ffc5a980",
+      "permanent": false
     },
     {
-      "source": "/run/17/",
-      "destination": "/run/worksheets/chapter-17.pdf"
+      "source": "/run/16/",
+      "destination": "https://app.storybase.io/@chad-missildine-2/let-me-run-trail-markers?tool=29ca04f4-07c2-45a4-a202-33c12977de46",
+      "permanent": false
+    },
+    {
+      "source": "/run/",
+      "destination": "https://app.storybase.io/@chad-missildine-2/let-me-run-trail-markers",
+      "permanent": false
     }
   ]
 }
